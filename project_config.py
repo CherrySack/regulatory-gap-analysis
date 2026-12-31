@@ -21,3 +21,9 @@ PROJECTS = {
                 [field("reference", "Requirement reference"), field("current", "Current maturity (0–5)", "level", default=2),
                  field("target", "Target maturity (0–5)", "level", default=4), DATE, STATUS], "gap"),
 }
+
+# Additional workflow fields
+PROJECTS[66]["fields"].extend([
+    field('remediation', 'Remediation plan', 'long', (), ''),
+    field('reviewer', 'Reviewer', 'text', (), ''),
+])

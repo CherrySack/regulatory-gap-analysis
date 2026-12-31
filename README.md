@@ -2,15 +2,25 @@
 
 Compare current and target maturity for obligations.
 
-## Getting started
+![Workspace overview](screenshot.png)
 
-Requires Python 3.11 or newer. The application uses the standard library and SQLite.
+## Features
+
+- Dashboard with status distribution, review dates and record summaries
+- Searchable record register with editing, archiving and restoration
+- Business-specific fields and calculated assessments
+- JSON export and validated import of workspace records
+- Optional illustrative dataset and automated tests
+
+## Quick start
+
+Python 3.11 or newer is required. The app uses the standard library and SQLite.
 
 ```sh
 python app.py --seed
 ```
 
-Open `http://127.0.0.1:8000`. The `--seed` flag adds an illustrative example to an empty workspace. Omit it to start without sample data.
+Open `http://127.0.0.1:8000`. Omit `--seed` for an empty workspace. To choose a database and port, run `python app.py --database workspace.sqlite3 --port 8001`.
 
 ## Workflow
 
@@ -18,18 +28,25 @@ Open `http://127.0.0.1:8000`. The `--seed` flag adds an illustrative example to 
 2. Set the target level on the same 0–5 scale.
 3. Review the calculated gap and track progress toward the target.
 
-Records can be edited, archived and restored. Use the JSON export to retain active records. To choose a database location or port, run `python app.py --database workspace.sqlite3 --port 8001`.
+Use **Records** to search or edit entries. **Export** downloads active records as JSON. **Import** appends validated records from the same workspace, so importing the same export twice creates duplicates.
 
 ## Project structure
 
-`app.py` contains the local web interface, record storage and calculations. `project_config.py` defines the workspace fields and metric. `test_app.py` exercises the main workflow. The local database is created on first run.
+| File | Purpose |
+| --- | --- |
+| `app.py` | Local web application, persistence and calculations |
+| `project_config.py` | Workspace fields and calculation selection |
+| `workspace_ui.py` | Responsive overview, register and import views |
+| `sample_data.py` | Illustrative examples for `--seed` |
+| `test_app.py` | Automated workflow tests |
 
-## Tests
+
+## Run tests
 
 ```sh
 python -m unittest -v
 ```
 
-## Scope and assumptions
+## Scope
 
-This is a single-user local prototype. Example values and scoring scales are illustrative. Currency amounts must use a consistent currency. Users supply the applicable obligations and review judgments. Enterprise deployment, multi-user collaboration and regulatory certification are outside the current implementation.
+This is a tested, single-user local application. Example records and scores are illustrative. Users supply their own business assumptions and applicable obligations. The application does not provide multi-user deployment or regulatory certification.
